@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f1f5f9;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 350px;
+            width: 100%;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        .msg { font-size: 1.1rem; white-space: pre-line; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="box" id="contenedor">
+        <p class="msg">Procesando asistencia...</p>
+    </div>
+
+    <script>
+        const URL_SCRIPT = <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f1f5f9;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 350px;
+            width: 100%;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        .msg { font-size: 1.1rem; white-space: pre-line; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="box" id="contenedor">
+        <p class="msg">Procesando asistencia...</p>
+    </div>
+
+    <script>
+        const URL_SCRIPT = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
+        const params = new URLSearchParams(window.location.search);
+        const bloque = params.get('b');
+        const contenedor = document.getElementById('contenedor');
+
+        // Buscar si el celular ya tiene guardado el teléfono de escaneos anteriores
+        let telefonoGuardado = localStorage.getItem('mi_telefono_asistencia');
+
+        if (!bloque) {
+            contenedor.innerHTML = '<p class="msg">❌ Acceso inválido. Escaneá el código QR de la pantalla.</p>';
+        } else if (!telefonoGuardado) {
+            // Primera vez: pedir el teléfono
+            contenedor.innerHTML = `
+                <h3>Primera vez</h3>
+                <p>Ingresá tu número de WhatsApp con código de país y área (sin + ni espacios):</p>
+                <input type="tel" id="inputTel" placeholder="Ej: 5493704667046">
+                <button onclick="guardarYEnviar()">Registrar Presente</button>
+            `;
+        } else {
+            // Ya lo tiene guardado: enviar directo
+            enviarAsistencia(telefonoGuardado);
+        }
+
+        function guardarYEnviar() {
+            const tel = document.getElementById('inputTel').value.trim();
+            if (tel.length < 10) {
+                alert("Por favor ingresá un número válido (ej: 5493704667046)");
+                return;
+            }
+            localStorage.setItem('mi_telefono_asistencia', tel);
+            enviarAsistencia(tel);
+        }
+
+        function enviarAsistencia(telefono) {
+            contenedor.innerHTML = '<p class="msg">⏳ Validando QR y registrando...</p>';
+            
+            fetch(URL_SCRIPT, {
+                method: 'POST',
+                body: JSON.stringify({ telefono: telefono, bloque: bloque })
+            })
+            .then(res => res.json())
+            .then(data => {
+                contenedor.innerHTML = `<p class="msg">${data.mensaje}</p>`;
+            })
+            .catch(err => {
+                contenedor.innerHTML = '<p class="msg">❌ Error de conexión. Intentá escanear de nuevo.</p>';
+            });
+        }
+    </script>
+</body>
+</html>
+;
+        const params = new URLSearchParams(window.location.search);
+        const bloque = params.get('b');
+        const contenedor = document.getElementById('contenedor');
+
+        // Buscar si el celular ya tiene guardado el teléfono de escaneos anteriores
+        let telefonoGuardado = localStorage.getItem('mi_telefono_asistencia');
+
+        if (!bloque) {
+            contenedor.innerHTML = '<p class="msg">❌ Acceso inválido. Escaneá el código QR de la pantalla.</p>';
+        } else if (!telefonoGuardado) {
+            // Primera vez: pedir el teléfono
+            contenedor.innerHTML = `
+                <h3>Primera vez</h3>
+                <p>Ingresá tu número de WhatsApp con código de país y área (sin + ni espacios):</p>
+                <input type="tel" id="inputTel" placeholder="Ej: 5493704667046">
+                <button onclick="guardarYEnviar()">Registrar Presente</button>
+            `;
+        } else {
+            // Ya lo tiene guardado: enviar directo
+            enviarAsistencia(telefonoGuardado);
+        }
+
+        function guardarYEnviar() {
+            const tel = document.getElementById('inputTel').value.trim();
+            if (tel.length < 10) {
+                alert("Por favor ingresá un número válido (ej: 5493704667046)");
+                return;
+            }
+            localStorage.setItem('mi_telefono_asistencia', tel);
+            enviarAsistencia(tel);
+        }
+
+        function enviarAsistencia(telefono) {
+            contenedor.innerHTML = '<p class="msg">⏳ Validando QR y registrando...</p>';
+            
+            fetch(URL_SCRIPT, {
+                method: 'POST',
+                body: JSON.stringify({ telefono: telefono, bloque: bloque })
+            })
+            .then(res => res.json())
+            .then(data => {
+                contenedor.innerHTML = `<p class="msg">${data.mensaje}</p>`;
+            })
+            .catch(err => {
+                contenedor.innerHTML = '<p class="msg">❌ Error de conexión. Intentá escanear de nuevo.</p>';
+            });
+        }
+    </script>
+</body>
+</html>

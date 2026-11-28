@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla de Asistencia QR (15s)</title>
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #0f172a;
+            color: #ffffff;
+            text-align: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        #barra-tiempo {
+            width: 280px;
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        #progreso {
+            height: 100%;
+            width: 100%;
+            background: #22c55e;
+            transition: width 1s linear;
+        }
+        #reloj { font-size: 1.4rem; margin-top: 15px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <h1>Escaneá para registrar asistencia</h1>
+    <div class="card"><div id="qrcode"></div></div>
+    <div id="barra-tiempo"><div id="progreso"></div></div>
+    <div id="reloj"></div>
+
+    <script>
+        const urlBase = window.location.href.replace('pantalla.html', 'index.html');
+        let qr = new QRCode(document.getElementById("qrcode"), { width: 280, height: 280 });
+        let ultimoBloque = 0;
+
+        function ciclo() {
+            const ahoraMs = Date.now();
+            const bloqueActual = Math.floor(ahoraMs / 15000); // Cambia cada 15 segundos
+            const segundosRestantes = 15 - Math.floor((ahoraMs % 15000) / 1000);
+
+            document.getElementById('progreso').style.width = `${(segundosRestantes / 15) * 100}%`;
+
+            if (bloqueActual !== ultimoBloque) {
+                ultimoBloque = bloqueActual;
+                qr.clear();
+                qr.makeCode(`${urlBase}?b=${bloqueActual}`);
+            }
+
+            document.getElementById('reloj').innerText = new Date().toLocaleTimeString('es-AR', {
+                timeZone: 'America/Argentina/Buenos_Aires'
+            });
+        }
+
+        ciclo();
+        setInterval(ciclo, 1000);
+    </script>
+</body>
+</html>
